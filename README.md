@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LMS Frontend
 
-## Getting Started
+Frontend för LMS-projektet.
 
-First, run the development server:
+Applikationen är byggd med Next.js och använder tre separata ASP.NET Core Web API-tjänster.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Funktioner
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Login
+- Visa kurser
+- Visa uppgifter
+- Visa användarprofil
+- Skyddade sidor för inloggade användare
+- Navigation och logout
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Designen utgår från Figma-underlaget för Shiko LMS, men endast de delar som behövs för projektets tre microservices har implementerats.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Teknik
 
-## Learn More
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
 
-To learn more about Next.js, take a look at the following resources:
+## Backend
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Frontenden kommunicerar med:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- AuthService – `http://localhost:5025`
+- CourseService – `http://localhost:5114`
+- AssignmentService – `http://localhost:5122`
 
-## Deploy on Vercel
+Kommunikationen sker via HTTP och REST.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Sidor
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/login`
+- `/courses`
+- `/assignments`
+- `/profile`
+
+## Säkerhet
+
+Efter lyckad login sparas en access token lokalt i webbläsaren.
+
+Skyddade sidor kontrollerar att en token finns. Profile-sidan använder token när den anropar den skyddade endpointen i AuthService.
+
+## Köra projektet lokalt
+
+Installera dependencies:
+
+`npm install`
+
+Starta utvecklingsservern:
+
+`npm run dev`
+
+Frontend kör sedan på:
+
+`http://localhost:3000`
+
+För att alla funktioner ska fungera behöver AuthService, CourseService och AssignmentService också vara startade.
